@@ -1,0 +1,27 @@
+[package]
+name = "cuvier-cli"
+description = "Command-line tool for Cuvier packages: scaffold, pack, hash, check, sign, verify."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "cuvier"
+path = "src/main.rs"
+
+[dependencies]
+cuvpkg = { workspace = true }
+cuvier-qc = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true
