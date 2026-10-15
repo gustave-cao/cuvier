@@ -1,6 +1,6 @@
 //! In-memory packages and their directory / archive representations.
 //!
-//! Reading is defensive: every path goes through [`layout`](crate::layout) rules, symbolic
+//! Reading is defensive: every path goes through [`crate::layout`] rules, symbolic
 //! links are refused, and [`Limits`] bound the number of files, their sizes and the
 //! compression ratio (zip bombs). Archives are written deterministically: entries are
 //! sorted, timestamps fixed to 1980-01-01 and permissions fixed, so identical content
@@ -329,9 +329,7 @@ impl Package {
         if let Some(sig) = &self.signature_text {
             add(SIGNATURE_FILE, sig.as_bytes())?;
         }
-        let cursor = writer
-            .finish()
-            .map_err(|e| Error::Archive(e.to_string()))?;
+        let cursor = writer.finish().map_err(|e| Error::Archive(e.to_string()))?;
         Ok(cursor.into_inner())
     }
 
@@ -401,7 +399,10 @@ impl Package {
                     return Err(Error::Symlink(name));
                 }
                 if entry.encrypted() {
-                    return Err(Error::unsafe_path(name, "encrypted entries are not allowed"));
+                    return Err(Error::unsafe_path(
+                        name,
+                        "encrypted entries are not allowed",
+                    ));
                 }
                 if !matches!(
                     entry.compression(),
@@ -429,7 +430,9 @@ impl Package {
             };
             total = total.saturating_add(size);
             if total > limits.max_total_size {
-                return Err(Error::LimitExceeded("total uncompressed size too large".to_owned()));
+                return Err(Error::LimitExceeded(
+                    "total uncompressed size too large".to_owned(),
+                ));
             }
             let entry = archive
                 .by_index(i)
@@ -492,12 +495,7 @@ fn read_capped(path: &Path, max: u64) -> Result<Vec<u8>> {
     Ok(data)
 }
 
-fn walk(
-    root: &Path,
-    dir: &Path,
-    out: &mut Vec<(String, PathBuf)>,
-    limits: &Limits,
-) -> Result<()> {
+fn walk(root: &Path, dir: &Path, out: &mut Vec<(String, PathBuf)>, limits: &Limits) -> Result<()> {
     let mut children: Vec<PathBuf> = fs::read_dir(dir)
         .map_err(|e| Error::io(dir, e))?
         .map(|e| e.map(|e| e.path()))
@@ -556,7 +554,9 @@ fn central_directory_names(bytes: &[u8], limits: &Limits) -> Result<Vec<String>>
     let count = u16_at(bytes, eocd + 10).ok_or_else(|| malformed("truncated EOCD"))?;
     let cd_offset = u32_at(bytes, eocd + 16).ok_or_else(|| malformed("truncated EOCD"))?;
     if count == 0xFFFF || cd_offset == 0xFFFF_FFFF {
-        return Err(Error::Archive("zip64 archives are not supported".to_owned()));
+        return Err(Error::Archive(
+            "zip64 archives are not supported".to_owned(),
+        ));
     }
     if usize::from(count) > limits.max_files {
         return Err(Error::LimitExceeded(format!("too many entries ({count})")));

@@ -162,7 +162,11 @@ impl QcReport {
             } else {
                 String::new()
             };
-            let _ = writeln!(s, "[{:>4}]{flag} {:<28} {}{delta}", c.status, c.id, c.description);
+            let _ = writeln!(
+                s,
+                "[{:>4}]{flag} {:<28} {}{delta}",
+                c.status, c.id, c.description
+            );
             for m in &c.messages {
                 let _ = writeln!(s, "         - {m}");
             }

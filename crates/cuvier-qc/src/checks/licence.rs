@@ -65,8 +65,7 @@ impl Check for Redistributable {
             .collect();
         if !m.license.redistributable && failures.is_empty() {
             failures.push(
-                "package is marked `redistributable = false`: it can never be published"
-                    .to_owned(),
+                "package is marked `redistributable = false`: it can never be published".to_owned(),
             );
         }
         let mut result = CheckResult::from_findings(failures, Vec::new());
@@ -164,7 +163,9 @@ impl Check for ProvenanceRules {
                 && m.license.attribution.trim().is_empty()
                 && m.provenance.authors.is_empty()
             {
-                warnings.push(format!("licence `{expr}` requires attribution but none is given"));
+                warnings.push(format!(
+                    "licence `{expr}` requires attribution but none is given"
+                ));
             }
         }
         CheckResult::from_findings(failures, warnings)

@@ -98,8 +98,22 @@ pub const KNOWN_LICENSES: &[LicenseInfo] = &[
     lic("CC-BY-ND-4.0", Allowed, true, false, false, true),
     lic("CC-BY-NC-ND-4.0", Allowed, true, false, true, true),
     // Custom references with a fixed meaning in Cuvier.
-    lic("LicenseRef-proprietary", Forbidden, false, false, false, false),
-    lic("LicenseRef-no-redistribution", Forbidden, false, false, false, false),
+    lic(
+        "LicenseRef-proprietary",
+        Forbidden,
+        false,
+        false,
+        false,
+        false,
+    ),
+    lic(
+        "LicenseRef-no-redistribution",
+        Forbidden,
+        false,
+        false,
+        false,
+        false,
+    ),
 ];
 
 /// Licence exceptions accepted after `WITH`.
@@ -285,7 +299,10 @@ impl LicenseExpr {
     /// Whether attribution must be kept (any term requiring it, for `AND`; all terms, for
     /// `OR`).
     pub fn requires_attribution(&self) -> bool {
-        let mut it = self.terms.iter().map(|t| t.info().is_none_or(|i| i.attribution));
+        let mut it = self
+            .terms
+            .iter()
+            .map(|t| t.info().is_none_or(|i| i.attribution));
         match self.combinator {
             Combinator::Or => it.all(|b| b),
             Combinator::Single | Combinator::And => it.any(|b| b),
@@ -353,8 +370,14 @@ mod tests {
         assert_eq!(r("LicenseRef-proprietary"), Redistribution::Forbidden);
         assert_eq!(r("LicenseRef-acme"), Redistribution::Unknown);
         assert_eq!(r("MIT OR LicenseRef-proprietary"), Redistribution::Allowed);
-        assert_eq!(r("MIT AND LicenseRef-proprietary"), Redistribution::Forbidden);
-        assert_eq!(r("LicenseRef-acme OR LicenseRef-proprietary"), Redistribution::Unknown);
+        assert_eq!(
+            r("MIT AND LicenseRef-proprietary"),
+            Redistribution::Forbidden
+        );
+        assert_eq!(
+            r("LicenseRef-acme OR LicenseRef-proprietary"),
+            Redistribution::Unknown
+        );
         assert_eq!(
             r("CC-BY-SA-4.0 WITH KiCad-libraries-exception"),
             Redistribution::Allowed
@@ -371,11 +394,21 @@ mod tests {
         let e = LicenseExpr::parse("MIT OR Apache-2.0").expect("valid");
         assert_eq!(e.to_string(), "MIT OR Apache-2.0");
         assert!(e.is_accepted_by(&["Apache-2.0"]));
-        assert!(!LicenseExpr::parse("MIT AND CC-BY-NC-4.0")
-            .expect("valid")
-            .is_accepted_by(DEFAULT_ACCEPTED));
-        assert!(!LicenseExpr::parse("CC0-1.0").expect("v").requires_attribution());
-        assert!(LicenseExpr::parse("CC-BY-4.0").expect("v").requires_attribution());
+        assert!(
+            !LicenseExpr::parse("MIT AND CC-BY-NC-4.0")
+                .expect("valid")
+                .is_accepted_by(DEFAULT_ACCEPTED)
+        );
+        assert!(
+            !LicenseExpr::parse("CC0-1.0")
+                .expect("v")
+                .requires_attribution()
+        );
+        assert!(
+            LicenseExpr::parse("CC-BY-4.0")
+                .expect("v")
+                .requires_attribution()
+        );
     }
 
     #[test]

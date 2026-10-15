@@ -75,6 +75,8 @@ mod tests {
         let text = p.to_toml().expect("ser");
         assert_eq!(Policy::from_toml(&text).expect("reparse"), p);
         assert!(Policy::from_toml("accepted_licences = [\"Bogus\"]").is_err());
-        assert!(Policy::from_toml("unknown_tier = 1\nmin_tier_auto_publish = \"platinum\"").is_err());
+        assert!(
+            Policy::from_toml("unknown_tier = 1\nmin_tier_auto_publish = \"platinum\"").is_err()
+        );
     }
 }

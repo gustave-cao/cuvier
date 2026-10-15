@@ -129,7 +129,9 @@ impl Check for Terminals {
             .and_then(|t| toml::from_str::<TerminalsFile>(t).map_err(|e| e.to_string()));
         let file = match parsed {
             Ok(f) => f,
-            Err(e) => return CheckResult::fail(format!("invalid `electrical/terminals.toml`: {e}")),
+            Err(e) => {
+                return CheckResult::fail(format!("invalid `electrical/terminals.toml`: {e}"));
+            }
         };
         let mut failures = Vec::new();
         let mut warnings = Vec::new();

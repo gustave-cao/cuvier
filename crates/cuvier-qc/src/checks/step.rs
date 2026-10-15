@@ -49,7 +49,9 @@ pub fn step_problems(bytes: &[u8], max_size: u64) -> (Vec<String>, Vec<String>) 
                 Some(s) => {
                     let schema = head[s..].to_ascii_uppercase();
                     if !KNOWN_SCHEMAS.iter().any(|k| schema.contains(k)) {
-                        warnings.push("unrecognised FILE_SCHEMA (expected AP242, AP214 or AP203)".to_owned());
+                        warnings.push(
+                            "unrecognised FILE_SCHEMA (expected AP242, AP214 or AP203)".to_owned(),
+                        );
                     }
                 }
             }
@@ -135,7 +137,10 @@ mod tests {
         assert!(fails(&OK.replace("ENDSEC;\nDATA", "DATA")));
         assert!(fails(&format!("{OK}\0")));
         assert!(!step_problems(OK.as_bytes(), 10).0.is_empty());
-        let (f, w) = step_problems(OK.replace("AUTOMOTIVE_DESIGN", "MY_SCHEMA").as_bytes(), 1 << 20);
+        let (f, w) = step_problems(
+            OK.replace("AUTOMOTIVE_DESIGN", "MY_SCHEMA").as_bytes(),
+            1 << 20,
+        );
         assert!(f.is_empty() && !w.is_empty());
     }
 }

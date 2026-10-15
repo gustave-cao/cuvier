@@ -133,7 +133,11 @@ impl IntegrityReport {
         let mut out = Vec::new();
         out.extend(self.missing.iter().map(|p| format!("missing file `{p}`")));
         out.extend(self.extra.iter().map(|p| format!("undeclared file `{p}`")));
-        out.extend(self.mismatched.iter().map(|p| format!("hash mismatch for `{p}`")));
+        out.extend(
+            self.mismatched
+                .iter()
+                .map(|p| format!("hash mismatch for `{p}`")),
+        );
         out
     }
 }

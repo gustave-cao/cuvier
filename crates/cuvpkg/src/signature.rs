@@ -190,13 +190,19 @@ impl PackageSignature {
         if text.len() > 4096 {
             return Err(Error::Signature("SIGNATURE file too large".to_owned()));
         }
-        let f: SignatureFile =
-            toml::from_str(text).map_err(|e| Error::Signature(format!("malformed SIGNATURE: {e}")))?;
+        let f: SignatureFile = toml::from_str(text)
+            .map_err(|e| Error::Signature(format!("malformed SIGNATURE: {e}")))?;
         if f.format != SIGNATURE_FORMAT {
-            return Err(Error::Signature(format!("unsupported format `{}`", f.format)));
+            return Err(Error::Signature(format!(
+                "unsupported format `{}`",
+                f.format
+            )));
         }
         if f.algorithm != "ed25519" {
-            return Err(Error::Signature(format!("unsupported algorithm `{}`", f.algorithm)));
+            return Err(Error::Signature(format!(
+                "unsupported algorithm `{}`",
+                f.algorithm
+            )));
         }
         let raw = B64
             .decode(&f.signature)
@@ -264,7 +270,10 @@ impl TrustStore {
             .ok_or_else(|| Error::Signature(format!("unknown signing key `{}`", sig.key_id)))?;
         let digest = signing_digest(package.manifest(), package.files())?;
         key.0
-            .verify(&digest, &ed25519_dalek::Signature::from_bytes(&sig.signature))
+            .verify(
+                &digest,
+                &ed25519_dalek::Signature::from_bytes(&sig.signature),
+            )
             .map_err(|_| Error::Signature("signature does not match package content".to_owned()))?;
         Ok(Verified {
             key_id: sig.key_id,

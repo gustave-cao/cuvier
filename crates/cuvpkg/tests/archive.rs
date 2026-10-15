@@ -7,7 +7,10 @@ use cuvpkg::{Error, Limits, Package};
 
 #[test]
 fn raw_writer_produces_readable_archives() {
-    let bytes = raw_with_manifest(vec![RawEntry::file("geometry/model.step", FAKE_STEP.as_bytes())]);
+    let bytes = raw_with_manifest(vec![RawEntry::file(
+        "geometry/model.step",
+        FAKE_STEP.as_bytes(),
+    )]);
     let p = Package::from_zip_bytes(&bytes).expect("valid raw archive");
     assert_eq!(p.file("geometry/model.step"), Some(FAKE_STEP.as_bytes()));
     assert_eq!(p.manifest_text(), PART_MANIFEST);
@@ -37,8 +40,8 @@ fn zip_roundtrip_and_determinism() {
     assert_eq!(back.to_zip_bytes().expect("zip"), a);
 
     // Insertion order does not matter.
-    let mut q = Package::from_parts(PART_MANIFEST.to_owned(), Default::default(), None)
-        .expect("manifest");
+    let mut q =
+        Package::from_parts(PART_MANIFEST.to_owned(), Default::default(), None).expect("manifest");
     q.insert_file("thumbnails/iso.png", vec![0x89, b'P', b'N', b'G', 1, 2, 3])
         .expect("path");
     q.insert_file("geometry/model.step", FAKE_STEP.as_bytes().to_vec())
@@ -51,14 +54,24 @@ fn zip_roundtrip_and_determinism() {
     let dir = tmp.path().join("pkg");
     p.write_dir(&dir).expect("write");
     let file = tmp.path().join("pkg.cuvpkg");
-    Package::read_dir(&dir).expect("read").write_zip(&file).expect("zip");
+    Package::read_dir(&dir)
+        .expect("read")
+        .write_zip(&file)
+        .expect("zip");
     assert_eq!(std::fs::read(&file).expect("read"), a);
-    assert_eq!(Package::read_path(&file, &Limits::default()).expect("read"), p);
-    assert_eq!(Package::read_path(&dir, &Limits::default()).expect("read"), p);
+    assert_eq!(
+        Package::read_path(&file, &Limits::default()).expect("read"),
+        p
+    );
+    assert_eq!(
+        Package::read_path(&dir, &Limits::default()).expect("read"),
+        p
+    );
 
     // Different content → different bytes.
     let mut r = p.clone();
-    r.insert_file("docs/notes.md", b"hello".to_vec()).expect("path");
+    r.insert_file("docs/notes.md", b"hello".to_vec())
+        .expect("path");
     assert_ne!(r.to_zip_bytes().expect("zip"), a);
 }
 
@@ -73,7 +86,8 @@ fn hash_update_preserves_comments_and_detects_changes() {
         .expect("path");
     let report = p.verify_integrity();
     assert_eq!(report.mismatched, ["geometry/model.step"]);
-    p.insert_file("docs/readme.md", b"doc".to_vec()).expect("path");
+    p.insert_file("docs/readme.md", b"doc".to_vec())
+        .expect("path");
     assert_eq!(p.verify_integrity().extra, ["docs/readme.md"]);
     p.remove_file("thumbnails/iso.png");
     assert_eq!(p.verify_integrity().missing, ["thumbnails/iso.png"]);
@@ -122,7 +136,12 @@ fn rejects_path_traversal_and_absolute_paths() {
 
 #[test]
 fn rejects_disallowed_extensions_and_folders() {
-    for name in ["geometry/payload.exe", "scripts/run.sh", "docs/page.html", "evil.dll"] {
+    for name in [
+        "geometry/payload.exe",
+        "scripts/run.sh",
+        "docs/page.html",
+        "evil.dll",
+    ] {
         let e = reject(&raw_with_manifest(vec![RawEntry::file(name, b"x")]));
         assert!(matches!(e, Error::UnsafePath { .. }), "{name}: {e}");
     }
@@ -148,7 +167,10 @@ fn rejects_duplicates() {
 fn rejects_symlinks() {
     let mut link = RawEntry::file("geometry/model.step", b"/etc/passwd");
     link.unix_mode = Some(0o120_777);
-    assert!(matches!(reject(&raw_with_manifest(vec![link])), Error::Symlink(_)));
+    assert!(matches!(
+        reject(&raw_with_manifest(vec![link])),
+        Error::Symlink(_)
+    ));
 }
 
 #[test]
@@ -229,13 +251,19 @@ fn directory_reading_rejects_symlinks_and_bad_paths() {
     std::fs::remove_file(dir.join("docs.md")).expect("rm");
     Package::read_dir(&dir).expect("valid again");
     std::fs::write(dir.join("geometry/run.sh"), b"#!/bin/sh").expect("write");
-    assert!(matches!(Package::read_dir(&dir), Err(Error::UnsafePath { .. })));
+    assert!(matches!(
+        Package::read_dir(&dir),
+        Err(Error::UnsafePath { .. })
+    ));
     std::fs::remove_file(dir.join("geometry/run.sh")).expect("rm");
     std::fs::create_dir(dir.join(".git")).expect("mkdir");
     assert!(Package::read_dir(&dir).is_err());
     std::fs::remove_dir(dir.join(".git")).expect("rm");
     std::fs::remove_file(dir.join("cuvpkg.toml")).expect("rm");
-    assert!(matches!(Package::read_dir(&dir), Err(Error::MissingManifest)));
+    assert!(matches!(
+        Package::read_dir(&dir),
+        Err(Error::MissingManifest)
+    ));
 }
 
 #[test]

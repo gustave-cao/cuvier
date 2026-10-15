@@ -84,7 +84,10 @@ impl std::fmt::Debug for Pipeline {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Pipeline")
             .field("policy", &self.policy)
-            .field("checks", &self.checks.iter().map(|c| c.id()).collect::<Vec<_>>())
+            .field(
+                "checks",
+                &self.checks.iter().map(|c| c.id()).collect::<Vec<_>>(),
+            )
             .finish()
     }
 }
@@ -159,7 +162,9 @@ impl Pipeline {
         QcReport::finalize(
             package.map(|p| p.manifest().package_ref().to_string()),
             package.map(|p| p.manifest().package.kind),
-            package.and_then(|p| p.content_hash().ok()).map(|h| h.to_string()),
+            package
+                .and_then(|p| p.content_hash().ok())
+                .map(|h| h.to_string()),
             reports,
             input.human_reviewed,
             review_reasons,

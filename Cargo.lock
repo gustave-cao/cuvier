@@ -298,6 +298,7 @@ dependencies = [
  "clap",
  "cuvier-qc",
  "cuvpkg",
+ "semver",
  "serde_json",
  "tempfile",
  "toml",

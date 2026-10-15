@@ -35,7 +35,12 @@ impl Check for ParameterPlausibility {
         }
         let mut warnings = Vec::new();
         for (name, param) in &m.parameters {
-            warnings.extend(param.problems().into_iter().map(|e| format!("`{name}`: {e}")));
+            warnings.extend(
+                param
+                    .problems()
+                    .into_iter()
+                    .map(|e| format!("`{name}`: {e}")),
+            );
             if let Some(default) = &param.default {
                 let Ok(Some(d)) = param.value_si(default) else {
                     continue;

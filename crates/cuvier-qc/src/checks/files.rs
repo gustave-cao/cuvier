@@ -71,7 +71,14 @@ impl Check for GeometryRequiredFiles {
             ),
             Kind::Tool => {
                 require(
-                    has_any(p, &["geometry/model.step", "geometry/model.stp", "geometry/model.glb"]),
+                    has_any(
+                        p,
+                        &[
+                            "geometry/model.step",
+                            "geometry/model.stp",
+                            "geometry/model.glb",
+                        ],
+                    ),
                     "tool geometry `geometry/model.step`",
                 );
                 let envelope_toml = p.file("tool/envelope.toml");

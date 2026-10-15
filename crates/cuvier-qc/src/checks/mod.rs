@@ -36,7 +36,9 @@ pub use duplicates::DuplicateContent;
 pub use electrical::{ElectricalRequiredFiles, Terminals};
 pub use files::GeometryRequiredFiles;
 pub use licence::{AiAssisted, LicencePolicy, ProvenanceRules, Redistributable, SpdxValid};
-pub use metadata::{Classification, MaintenanceConsistency, ManifestStructure, ManufacturerInfo, Names};
+pub use metadata::{
+    Classification, MaintenanceConsistency, ManifestStructure, ManufacturerInfo, Names,
+};
 pub use plausibility::ParameterPlausibility;
 pub use security::{ArchiveSafety, Integrity, SignatureRequired, SignatureValid};
 pub use step::{StepSanity, step_problems};

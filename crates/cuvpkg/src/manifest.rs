@@ -192,9 +192,9 @@ impl fmt::Display for Source {
 fn is_valid_source_id(s: &str) -> bool {
     !s.is_empty()
         && s.len() <= 64
-        && s
-            .bytes()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'_' || b == b'.')
+        && s.bytes().all(|b| {
+            b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'_' || b == b'.'
+        })
 }
 
 impl FromStr for Source {
@@ -210,9 +210,9 @@ impl FromStr for Source {
             "manufacturer" => return Ok(Source::Manufacturer),
             _ => {}
         }
-        let (prefix, id) = s
-            .split_once(':')
-            .ok_or_else(|| err("expected generated | contributed | manufacturer | harvested:<id> | connector:<id>"))?;
+        let (prefix, id) = s.split_once(':').ok_or_else(|| {
+            err("expected generated | contributed | manufacturer | harvested:<id> | connector:<id>")
+        })?;
         if !is_valid_source_id(id) {
             return Err(err("source id must match [a-z0-9._-]+"));
         }
@@ -379,7 +379,10 @@ impl Parameter {
                 check("range bound", v);
             }
             if range.len() != 2 {
-                out.push(format!("range must have exactly 2 bounds, got {}", range.len()));
+                out.push(format!(
+                    "range must have exactly 2 bounds, got {}",
+                    range.len()
+                ));
             } else if let (Ok(Some(a)), Ok(Some(b))) =
                 (self.value_si(&range[0]), self.value_si(&range[1]))
             {
@@ -662,7 +665,9 @@ impl Manifest {
     /// Parses a manifest from TOML text.
     pub fn from_toml(text: &str) -> Result<Self, Error> {
         if text.len() > MAX_MANIFEST_SIZE {
-            return Err(Error::LimitExceeded("manifest larger than 1 MiB".to_owned()));
+            return Err(Error::LimitExceeded(
+                "manifest larger than 1 MiB".to_owned(),
+            ));
         }
         toml::from_str(text).map_err(|e| Error::ManifestParse(e.to_string()))
     }
@@ -720,7 +725,9 @@ impl Manifest {
                     push(
                         "license.redistributable",
                         Severity::Warning,
-                        format!("custom licence `{expr}`: redistribution must be assessed by a human"),
+                        format!(
+                            "custom licence `{expr}`: redistribution must be assessed by a human"
+                        ),
                     );
                 }
                 if expr.requires_attribution()
@@ -748,7 +755,11 @@ impl Manifest {
         // Names and classification.
         for (lang, name) in &self.package.name {
             if name.trim().is_empty() {
-                push(&format!("package.name.{lang}"), Severity::Warning, "empty name".to_owned());
+                push(
+                    &format!("package.name.{lang}"),
+                    Severity::Warning,
+                    "empty name".to_owned(),
+                );
             }
         }
         for c in &self.package.classification {
@@ -796,7 +807,9 @@ impl Manifest {
 
     /// Whether [`validate`](Self::validate) reports no error.
     pub fn is_valid(&self) -> bool {
-        self.validate().iter().all(|p| p.severity != Severity::Error)
+        self.validate()
+            .iter()
+            .all(|p| p.severity != Severity::Error)
     }
 }
 
@@ -865,8 +878,14 @@ checks = []
         assert_eq!(m.package.name["fr"], "Vis CHC ISO 4762");
         assert_eq!(m.parameters.len(), 2);
         assert_eq!(m.provenance.source, Source::Generated);
-        assert_eq!(m.maintenance.as_ref().map(|x| x.role), Some(MaintenanceRole::Consumable));
-        assert_eq!(m.package_ref().to_string(), "gustave-cad.org/fasteners/iso4762@1.2.0");
+        assert_eq!(
+            m.maintenance.as_ref().map(|x| x.role),
+            Some(MaintenanceRole::Consumable)
+        );
+        assert_eq!(
+            m.package_ref().to_string(),
+            "gustave-cad.org/fasteners/iso4762@1.2.0"
+        );
         let problems = m.validate();
         assert!(problems.is_empty(), "{problems:?}");
         // Round trip through the canonical form.
@@ -878,8 +897,14 @@ checks = []
 
     #[test]
     fn sources_parse() {
-        assert_eq!("harvested:kicad-lib".parse::<Source>().ok(), Some(Source::Harvested("kicad-lib".into())));
-        assert_eq!("connector:x".parse::<Source>().ok(), Some(Source::Connector("x".into())));
+        assert_eq!(
+            "harvested:kicad-lib".parse::<Source>().ok(),
+            Some(Source::Harvested("kicad-lib".into()))
+        );
+        assert_eq!(
+            "connector:x".parse::<Source>().ok(),
+            Some(Source::Connector("x".into()))
+        );
         assert!("connector:".parse::<Source>().is_err());
         assert!("stolen:x".parse::<Source>().is_err());
         assert!("other".parse::<Source>().is_err());
@@ -912,22 +937,70 @@ checks = []
             description: String::new(),
         };
         use ParamValue::{Integer, Text};
-        assert!(p(ParamType::Length, vec![Text("6 mm".into())], None).problems().is_empty());
-        assert!(!p(ParamType::Length, vec![Text("6 kg".into())], None).problems().is_empty());
-        assert!(!p(ParamType::Length, vec![Integer(6)], None).problems().is_empty());
-        assert!(!p(ParamType::Length, vec![], None).problems().is_empty());
         assert!(
-            !p(ParamType::Length, vec![], Some(vec![Text("9 mm".into()), Text("6 mm".into())]))
+            p(ParamType::Length, vec![Text("6 mm".into())], None)
                 .problems()
                 .is_empty()
         );
-        assert!(!p(ParamType::Length, vec![], Some(vec![Text("9 mm".into())])).problems().is_empty());
-        assert!(p(ParamType::Integer, vec![Integer(1), Integer(2)], None).problems().is_empty());
-        assert!(!p(ParamType::Integer, vec![Text("x".into())], None).problems().is_empty());
-        assert!(p(ParamType::Enum, vec![Text("A".into())], None).problems().is_empty());
-        assert!(!p(ParamType::Enum, vec![], Some(vec![])).problems().is_empty());
-        assert!(p(ParamType::Angle, vec![Text("45 deg".into())], None).problems().is_empty());
-        assert!(p(ParamType::Mass, vec![], Some(vec![Text("1 g".into()), Text("1 kg".into())])).problems().is_empty());
+        assert!(
+            !p(ParamType::Length, vec![Text("6 kg".into())], None)
+                .problems()
+                .is_empty()
+        );
+        assert!(
+            !p(ParamType::Length, vec![Integer(6)], None)
+                .problems()
+                .is_empty()
+        );
+        assert!(!p(ParamType::Length, vec![], None).problems().is_empty());
+        assert!(
+            !p(
+                ParamType::Length,
+                vec![],
+                Some(vec![Text("9 mm".into()), Text("6 mm".into())])
+            )
+            .problems()
+            .is_empty()
+        );
+        assert!(
+            !p(ParamType::Length, vec![], Some(vec![Text("9 mm".into())]))
+                .problems()
+                .is_empty()
+        );
+        assert!(
+            p(ParamType::Integer, vec![Integer(1), Integer(2)], None)
+                .problems()
+                .is_empty()
+        );
+        assert!(
+            !p(ParamType::Integer, vec![Text("x".into())], None)
+                .problems()
+                .is_empty()
+        );
+        assert!(
+            p(ParamType::Enum, vec![Text("A".into())], None)
+                .problems()
+                .is_empty()
+        );
+        assert!(
+            !p(ParamType::Enum, vec![], Some(vec![]))
+                .problems()
+                .is_empty()
+        );
+        assert!(
+            p(ParamType::Angle, vec![Text("45 deg".into())], None)
+                .problems()
+                .is_empty()
+        );
+        assert!(
+            p(
+                ParamType::Mass,
+                vec![],
+                Some(vec![Text("1 g".into()), Text("1 kg".into())])
+            )
+            .problems()
+            .is_empty()
+        );
     }
 
     #[test]
@@ -942,15 +1015,32 @@ checks = []
             failure_probability: None,
             adjustment_tool: None,
         };
-        let every = Some(Interval { hours: Some(100.0), ..Interval::default() });
-        assert!(m(MaintenanceRole::Consumable, every.clone()).problems().is_empty());
+        let every = Some(Interval {
+            hours: Some(100.0),
+            ..Interval::default()
+        });
+        assert!(
+            m(MaintenanceRole::Consumable, every.clone())
+                .problems()
+                .is_empty()
+        );
         assert!(!m(MaintenanceRole::Consumable, None).problems().is_empty());
         assert!(!m(MaintenanceRole::Inspection, None).problems().is_empty());
-        assert!(!m(MaintenanceRole::Permanent, every.clone()).problems().is_empty());
+        assert!(
+            !m(MaintenanceRole::Permanent, every.clone())
+                .problems()
+                .is_empty()
+        );
         assert!(m(MaintenanceRole::Permanent, None).problems().is_empty());
         assert!(!m(MaintenanceRole::Wear, None).problems().is_empty());
         assert!(!m(MaintenanceRole::Spare, None).problems().is_empty());
-        let mut bad = m(MaintenanceRole::Consumable, Some(Interval { hours: Some(-1.0), ..Interval::default() }));
+        let mut bad = m(
+            MaintenanceRole::Consumable,
+            Some(Interval {
+                hours: Some(-1.0),
+                ..Interval::default()
+            }),
+        );
         assert!(!bad.problems().is_empty());
         bad.interval = every;
         bad.failure_probability = Some(2.0);
@@ -963,7 +1053,11 @@ checks = []
             assert_eq!(k.as_str().parse::<Kind>().ok(), Some(k));
         }
         assert!("widget".parse::<Kind>().is_err());
-        assert!(Tier::Gold > Tier::Silver && Tier::Silver > Tier::Bronze && Tier::Bronze > Tier::Unrated);
+        assert!(
+            Tier::Gold > Tier::Silver
+                && Tier::Silver > Tier::Bronze
+                && Tier::Bronze > Tier::Unrated
+        );
     }
 
     #[test]

@@ -133,11 +133,23 @@ mod tests {
         assert!(close(q.si_value, 0.006));
         assert!(close(parse_quantity("1in").expect("ok").si_value, 0.0254));
         assert!(close(parse_quantity("2.5 cm").expect("ok").si_value, 0.025));
-        assert_eq!(parse_quantity("90 deg").expect("ok").dimension, Dimension::Angle);
-        assert_eq!(parse_quantity("90°").expect("ok").dimension, Dimension::Angle);
+        assert_eq!(
+            parse_quantity("90 deg").expect("ok").dimension,
+            Dimension::Angle
+        );
+        assert_eq!(
+            parse_quantity("90°").expect("ok").dimension,
+            Dimension::Angle
+        );
         assert!(close(parse_quantity("500 g").expect("ok").si_value, 0.5));
-        assert_eq!(parse_quantity("2 kN").expect("ok").dimension, Dimension::Force);
-        assert_eq!(parse_quantity("12").expect("ok").dimension, Dimension::Dimensionless);
+        assert_eq!(
+            parse_quantity("2 kN").expect("ok").dimension,
+            Dimension::Force
+        );
+        assert_eq!(
+            parse_quantity("12").expect("ok").dimension,
+            Dimension::Dimensionless
+        );
         let m6 = parse_quantity("M6").expect("ok");
         assert_eq!(m6.dimension, Dimension::Length);
         assert!(close(m6.si_value, 0.006));
@@ -146,7 +158,17 @@ mod tests {
 
     #[test]
     fn rejects_garbage() {
-        for bad in ["", "mm", "6 furlongs", "M", "Mx", "NaN", "inf mm", "1..2 mm", "e mm"] {
+        for bad in [
+            "",
+            "mm",
+            "6 furlongs",
+            "M",
+            "Mx",
+            "NaN",
+            "inf mm",
+            "1..2 mm",
+            "e mm",
+        ] {
             assert!(parse_quantity(bad).is_err(), "{bad}");
         }
         assert!(parse_quantity(&"9".repeat(100)).is_err());

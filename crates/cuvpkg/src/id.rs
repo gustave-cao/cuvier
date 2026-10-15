@@ -86,8 +86,7 @@ fn is_valid_server(s: &str) -> bool {
         && !s.starts_with(['.', '-'])
         && !s.ends_with(['.', '-'])
         && !s.contains("..")
-        && s
-            .bytes()
+        && s.bytes()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'.')
 }
 

@@ -114,7 +114,11 @@ pub fn raw_zip(entries: &[RawEntry]) -> Vec<u8> {
         out.extend_from_slice(name);
         out.extend_from_slice(&e.data);
         // Central directory header.
-        let made_by: u16 = if e.unix_mode.is_some() { (3 << 8) | 20 } else { 20 };
+        let made_by: u16 = if e.unix_mode.is_some() {
+            (3 << 8) | 20
+        } else {
+            20
+        };
         let external: u32 = e.unix_mode.map_or(0, |m| m << 16);
         central.extend_from_slice(&0x0201_4b50u32.to_le_bytes());
         central.extend_from_slice(&made_by.to_le_bytes());
