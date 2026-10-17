@@ -1,6 +1,9 @@
 //! `cuvier` — command-line tool for Cuvier packages (`.cuvpkg`).
 //!
-//! Exit codes: `0` success, `1` check/verification failure, `2` usage or I/O error.
+//! Exit codes: `0` success, `1` check/verification failure (or refused download, package
+//! not found, no library source answered), `2` usage, configuration or I/O error.
+
+mod library;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -16,9 +19,11 @@ use cuvpkg::{Kind, Limits, Manifest, Package, PackageId, PublicKey, SigningKey, 
 #[command(
     name = "cuvier",
     version,
-    about = "Cuvier package tool: scaffold, pack, hash, check, sign, verify"
+    about = "Cuvier package tool: scaffold, pack, hash, check, sign, verify; library search, fetch, cache, servers"
 )]
 struct Cli {
+    #[command(flatten)]
+    lib: library::LibraryOpts,
     #[command(subcommand)]
     command: Command,
 }
@@ -160,21 +165,45 @@ enum Command {
         #[arg(long = "trust", required = true)]
         trust: Vec<PathBuf>,
     },
+    /// Federated search over the cache and every configured library server.
+    Search(library::SearchArgs),
+    /// Download, verify (hash, integrity, signature, revocations) and cache a package.
+    Fetch(library::FetchArgs),
+    /// Inspect or clear the local package cache.
+    Cache {
+        #[command(subcommand)]
+        command: library::CacheCommand,
+    },
+    /// Manage the configured library servers.
+    Servers {
+        #[command(subcommand)]
+        command: library::ServersCommand,
+    },
+    /// Maintain a folder repository (static library served by a `file://` URL).
+    Repo {
+        #[command(subcommand)]
+        command: library::RepoCommand,
+    },
 }
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
-    match run(cli.command) {
+    match run(&cli.lib, cli.command) {
         Ok(code) => code,
         Err(e) => {
             eprintln!("error: {e:#}");
-            ExitCode::from(2)
+            ExitCode::from(library::exit_code_for(&e).unwrap_or(2))
         }
     }
 }
 
-fn run(command: Command) -> Result<ExitCode> {
+fn run(lib: &library::LibraryOpts, command: Command) -> Result<ExitCode> {
     match command {
+        Command::Search(a) => library::search(lib, a),
+        Command::Fetch(a) => library::fetch(lib, a),
+        Command::Cache { command } => library::cache(lib, command),
+        Command::Servers { command } => library::servers(lib, command),
+        Command::Repo { command } => library::repo(command),
         Command::Init {
             dir,
             kind,
