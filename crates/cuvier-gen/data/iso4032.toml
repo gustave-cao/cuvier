@@ -1,0 +1,117 @@
+# Table de dimensions constituée par les contributeurs Gustave (doc 06 §7) : seules les
+# cotes nécessaires au modèle simplifié, recoupées entre sources publiques consultées
+# ponctuellement. Aucune reproduction du texte, des tableaux ni des figures de la norme.
+# Traçabilité : voir ../PROVENANCE.md. Unité : millimètre.
+
+[table]
+id = "iso4032"
+title = "Écrou hexagonal, style ISO 4032 (style 1)"
+unit = "mm"
+revision = 1
+compiled = "2026-10-17"
+key = "size"
+columns = ["d", "pitch", "s", "m"]
+notes = "s = surplat nominal, m = hauteur max. Taraudage modélisé par un alésage lisse de diamètre nominal d ; chanfreins non modélisés. Écarts entre sources pour m (M6, M24) : voir PROVENANCE.md."
+
+[[sources]]
+id = "torqbolt"
+title = "torqbolt.com, « ISO 4032 hexagon nuts dimensions »"
+url = "https://torqbolt.com/iso-4032-hexagon-nuts-dimensions-standards-specifications"
+accessed = "2026-10-17"
+columns = ["s", "m"]
+
+[[sources]]
+id = "engineersedge"
+title = "Engineers Edge, « BS EN ISO 4032 Hexagon Nuts » (édition 2001)"
+url = "https://www.engineersedge.com/hardware/bs_en_iso_4032_hexagon_nuts__14571.htm"
+accessed = "2026-10-17"
+columns = ["s", "m"]
+
+[[sources]]
+id = "fasten"
+title = "fasten.it, fiche « DIN EN ISO 4032 Standard Dimensions » (pas, s ; m divergent en M6 et M24)"
+url = "https://fasten.it/norms/norm/din_en_iso_4032"
+accessed = "2026-10-17"
+columns = ["pitch", "s", "m"]
+
+[[rows]]
+size = "M3"
+d = 3.0
+pitch = 0.5
+s = 5.5
+m = 2.4
+source = ["torqbolt", "engineersedge", "fasten"]
+
+[[rows]]
+size = "M4"
+d = 4.0
+pitch = 0.7
+s = 7.0
+m = 3.2
+source = ["torqbolt", "engineersedge", "fasten"]
+
+[[rows]]
+size = "M5"
+d = 5.0
+pitch = 0.8
+s = 8.0
+m = 4.7
+source = ["torqbolt", "engineersedge", "fasten"]
+
+[[rows]]
+size = "M6"
+d = 6.0
+pitch = 1.0
+s = 10.0
+m = 5.2
+source = ["torqbolt", "engineersedge", "fasten"]
+note = "m : fasten.it donne 5 ; valeur retenue 5,2 (torqbolt et Engineers Edge concordants)."
+
+[[rows]]
+size = "M8"
+d = 8.0
+pitch = 1.25
+s = 13.0
+m = 6.8
+source = ["torqbolt", "engineersedge", "fasten"]
+
+[[rows]]
+size = "M10"
+d = 10.0
+pitch = 1.5
+s = 16.0
+m = 8.4
+source = ["torqbolt", "engineersedge", "fasten"]
+
+[[rows]]
+size = "M12"
+d = 12.0
+pitch = 1.75
+s = 18.0
+m = 10.8
+source = ["torqbolt", "engineersedge", "fasten"]
+
+[[rows]]
+size = "M16"
+d = 16.0
+pitch = 2.0
+s = 24.0
+m = 14.8
+source = ["torqbolt", "engineersedge", "fasten"]
+
+[[rows]]
+size = "M20"
+d = 20.0
+pitch = 2.5
+s = 30.0
+m = 18.0
+source = ["torqbolt", "engineersedge", "fasten"]
+
+[[rows]]
+size = "M24"
+d = 24.0
+pitch = 3.0
+s = 36.0
+m = 21.5
+source = ["torqbolt", "engineersedge", "fasten"]
+note = "m : fasten.it donne 19 ; valeur retenue 21,5 (torqbolt et Engineers Edge concordants)."

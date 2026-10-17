@@ -1,0 +1,112 @@
+# Table de dimensions constituée par les contributeurs Gustave (doc 06 §7) : seules les
+# cotes nécessaires au modèle simplifié, recoupées entre sources publiques consultées
+# ponctuellement. Aucune reproduction du texte, des tableaux ni des figures de la norme ni des catalogues.
+# Traçabilité : voir ../PROVENANCE.md. Unité : millimètre.
+
+[table]
+id = "bearing6000"
+title = "Roulement rigide à billes, série 60 (6000–6010), enveloppe"
+unit = "mm"
+revision = 1
+compiled = "2026-10-17"
+key = "size"
+columns = ["d", "D", "B"]
+notes = "Dimensions d'encombrement seulement : d = alésage, D = diamètre extérieur, B = largeur. Bagues, billes, cage, flasques et arrondis non modélisés."
+
+[[sources]]
+id = "mrosupply"
+title = "MRO Supply, « Ball bearings size chart »"
+url = "https://mrosupply.com/blog/ball-bearings-size-chart"
+accessed = "2026-10-17"
+columns = ["d", "D", "B"]
+
+[[sources]]
+id = "partmatch"
+title = "Partmatch, « 6000 Series — Extra Light »"
+url = "https://partmatch.io/bearings/6000"
+accessed = "2026-10-17"
+columns = ["d", "D", "B"]
+
+[[sources]]
+id = "nsk"
+title = "NSK, fiche produit 6000 (6000 seulement)"
+url = "https://www.nsk.com/engineering/6000-dgbb-sr.html"
+accessed = "2026-10-17"
+columns = ["d", "D", "B"]
+
+[[rows]]
+size = "6000"
+d = 10.0
+D = 26.0
+B = 8.0
+source = ["mrosupply", "partmatch", "nsk"]
+
+[[rows]]
+size = "6001"
+d = 12.0
+D = 28.0
+B = 8.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6002"
+d = 15.0
+D = 32.0
+B = 9.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6003"
+d = 17.0
+D = 35.0
+B = 10.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6004"
+d = 20.0
+D = 42.0
+B = 12.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6005"
+d = 25.0
+D = 47.0
+B = 12.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6006"
+d = 30.0
+D = 55.0
+B = 13.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6007"
+d = 35.0
+D = 62.0
+B = 14.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6008"
+d = 40.0
+D = 68.0
+B = 15.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6009"
+d = 45.0
+D = 75.0
+B = 16.0
+source = ["mrosupply", "partmatch"]
+
+[[rows]]
+size = "6010"
+d = 50.0
+D = 80.0
+B = 16.0
+source = ["mrosupply", "partmatch"]

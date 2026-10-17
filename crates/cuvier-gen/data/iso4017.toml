@@ -1,0 +1,115 @@
+# Table de dimensions constituée par les contributeurs Gustave (doc 06 §7) : seules les
+# cotes nécessaires au modèle simplifié, recoupées entre sources publiques consultées
+# ponctuellement. Aucune reproduction du texte, des tableaux ni des figures de la norme.
+# Traçabilité : voir ../PROVENANCE.md. Unité : millimètre.
+
+[table]
+id = "iso4017"
+title = "Vis à tête hexagonale entièrement filetée, style ISO 4017"
+unit = "mm"
+revision = 1
+compiled = "2026-10-17"
+key = "size"
+columns = ["d", "pitch", "s", "k"]
+notes = "s = surplat (ouverture de clé) nominal ISO, k = hauteur de tête nominale. Attention : M10 et M12 ont s = 16 et 18 en ISO, 17 et 19 dans l'ancienne DIN 933. Filetage, chanfreins et collerette non modélisés."
+
+[[sources]]
+id = "fasten"
+title = "fasten.it, fiche « DIN EN ISO 4017 Standard Dimensions »"
+url = "https://fasten.it/norms/norm/din_en_iso_4017"
+accessed = "2026-10-17"
+columns = ["pitch", "s", "k"]
+
+[[sources]]
+id = "engineersedge"
+title = "Engineers Edge, « ISO Hex Head Screw … ISO 4014, ISO 4017 » (k donné en valeur max)"
+url = "https://engineersedge.com/iso_hex_head_screw.htm"
+accessed = "2026-10-17"
+columns = ["pitch", "s"]
+
+[[sources]]
+id = "wikipedia"
+title = "Wikipedia (en), « ISO metric screw thread », tableau des pas et ouvertures de clé"
+url = "https://en.wikipedia.org/wiki/ISO_metric_screw_thread"
+accessed = "2026-10-17"
+columns = ["pitch", "s"]
+
+[[rows]]
+size = "M3"
+d = 3.0
+pitch = 0.5
+s = 5.5
+k = 2.0
+source = ["fasten", "engineersedge", "wikipedia"]
+
+[[rows]]
+size = "M4"
+d = 4.0
+pitch = 0.7
+s = 7.0
+k = 2.8
+source = ["fasten", "engineersedge", "wikipedia"]
+
+[[rows]]
+size = "M5"
+d = 5.0
+pitch = 0.8
+s = 8.0
+k = 3.5
+source = ["fasten", "engineersedge", "wikipedia"]
+
+[[rows]]
+size = "M6"
+d = 6.0
+pitch = 1.0
+s = 10.0
+k = 4.0
+source = ["fasten", "engineersedge", "wikipedia"]
+
+[[rows]]
+size = "M8"
+d = 8.0
+pitch = 1.25
+s = 13.0
+k = 5.3
+source = ["fasten", "engineersedge", "wikipedia"]
+
+[[rows]]
+size = "M10"
+d = 10.0
+pitch = 1.5
+s = 16.0
+k = 6.4
+source = ["fasten", "engineersedge", "wikipedia"]
+
+[[rows]]
+size = "M12"
+d = 12.0
+pitch = 1.75
+s = 18.0
+k = 7.5
+source = ["fasten", "engineersedge", "wikipedia"]
+
+[[rows]]
+size = "M16"
+d = 16.0
+pitch = 2.0
+s = 24.0
+k = 10.0
+source = ["fasten", "engineersedge", "wikipedia"]
+
+[[rows]]
+size = "M20"
+d = 20.0
+pitch = 2.5
+s = 30.0
+k = 12.5
+source = ["fasten", "engineersedge"]
+
+[[rows]]
+size = "M24"
+d = 24.0
+pitch = 3.0
+s = 36.0
+k = 15.0
+source = ["fasten", "engineersedge"]

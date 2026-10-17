@@ -1,0 +1,50 @@
+# Table de dimensions constituée par les contributeurs Gustave (doc 06 §7) : seules les
+# cotes nécessaires au modèle simplifié, recoupées entre sources publiques consultées
+# ponctuellement. Aucune reproduction du texte, des tableaux ni des figures de la norme.
+# Traçabilité : voir ../PROVENANCE.md. Unité : millimètre.
+
+[table]
+id = "en60715"
+title = "Rail profilé chapeau 35 × 7,5, style EN 60715 (TH35-7.5), non perforé"
+unit = "mm"
+revision = 1
+compiled = "2026-10-17"
+key = "size"
+columns = ["w", "wh", "h", "t"]
+notes = "w = largeur totale, wh = largeur extérieure de la partie en chapeau (« 27 »), h = hauteur totale, t = épaisseur de tôle (valeur courante, variable selon fabricant). Rayons de pliage (≈ 0,8) et perforations non modélisés."
+
+[[sources]]
+id = "americanelectrical"
+title = "American Electrical, fiche « DIN Rail Steel » (dessin TS3575SOL : 35, 27, 7,5)"
+url = "https://www.americanelectrical.com/Asset/DIN%20Rail%20specs.pdf"
+accessed = "2026-10-17"
+columns = ["w", "wh", "h"]
+
+[[sources]]
+id = "viox"
+title = "VIOX, fiche « TH 35-7.5mm Top Hat Stainless Steel DIN Rail » (35, 7,5, épaisseur 1)"
+url = "https://viox.com/lo/ສິນຄ້າ/th-35-7-5mm-top-hat-stainless-steel-din-rail/"
+accessed = "2026-10-17"
+columns = ["w", "h", "t"]
+
+[[sources]]
+id = "payapress"
+title = "PayaPress, « TS35 DIN Rail Explained » (35, 7,5, 27, épaisseur 1,0 alu / 1,5 acier)"
+url = "https://payapress.com/ts35-din-rail-explained/"
+accessed = "2026-10-17"
+columns = ["w", "wh", "h", "t"]
+
+[[sources]]
+id = "wikipedia"
+title = "Wikipedia (en), « DIN rail » (35 × 7,5)"
+url = "https://en.wikipedia.org/wiki/DIN_rail"
+accessed = "2026-10-17"
+columns = ["w", "h"]
+
+[[rows]]
+size = "TH35-7.5"
+w = 35.0
+wh = 27.0
+h = 7.5
+t = 1.0
+source = ["americanelectrical", "viox", "payapress", "wikipedia"]

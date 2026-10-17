@@ -1,6 +1,6 @@
 [package]
 name = "cuvier-cli"
-description = "Command-line tool for Cuvier packages (scaffold, pack, hash, check, sign, verify) and the component library (search, fetch, cache, servers)."
+description = "Command-line tool for Cuvier packages (scaffold, pack, hash, check, sign, verify) and the component library (search, fetch, cache, servers) and the standard-part generators (gen)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -16,6 +16,7 @@ path = "src/main.rs"
 cuvpkg = { workspace = true }
 cuvier-qc = { workspace = true }
 library-client = { workspace = true }
+cuvier-gen = { workspace = true }
 clap = { workspace = true }
 anyhow = { workspace = true }
 semver = { workspace = true }

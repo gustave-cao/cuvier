@@ -3,6 +3,7 @@
 //! Exit codes: `0` success, `1` check/verification failure (or refused download, package
 //! not found, no library source answered), `2` usage, configuration or I/O error.
 
+mod generators;
 mod library;
 
 use std::path::{Path, PathBuf};
@@ -19,7 +20,7 @@ use cuvpkg::{Kind, Limits, Manifest, Package, PackageId, PublicKey, SigningKey, 
 #[command(
     name = "cuvier",
     version,
-    about = "Cuvier package tool: scaffold, pack, hash, check, sign, verify; library search, fetch, cache, servers"
+    about = "Cuvier package tool: scaffold, pack, hash, check, sign, verify; library search, fetch, cache, servers; standard-part generators"
 )]
 struct Cli {
     #[command(flatten)]
@@ -179,6 +180,8 @@ enum Command {
         #[command(subcommand)]
         command: library::ServersCommand,
     },
+    /// Generate standard parts (`cuvier gen list`, `cuvier gen iso4762 --size M6 --length 20 -o out/`).
+    Gen(generators::GenArgs),
     /// Maintain a folder repository (static library served by a `file://` URL).
     Repo {
         #[command(subcommand)]
@@ -204,6 +207,7 @@ fn run(lib: &library::LibraryOpts, command: Command) -> Result<ExitCode> {
         Command::Cache { command } => library::cache(lib, command),
         Command::Servers { command } => library::servers(lib, command),
         Command::Repo { command } => library::repo(command),
+        Command::Gen(a) => generators::run(a),
         Command::Init {
             dir,
             kind,

@@ -1,0 +1,46 @@
+# Règles de longueur des générateurs (choix Gustave documentés, pas des valeurs de norme).
+# - Vis : série de longueurs nominales usuelles (relevée dans les en-têtes de lignes des
+#   tableaux de masse publiés par fasten.it pour ISO 4762) ; le catalogue `--all` retient
+#   les longueurs de la série comprises entre 2·d et 10·d ; une longueur libre doit être
+#   comprise entre 1·d et 12·d. Les plages réelles par diamètre (norme) ne sont pas
+#   reproduites : elles restent à vérifier par l'utilisateur.
+# - Rail : barre standard de 2 m (American Electrical, « 2 Meter Length ») ; coupes
+#   usuelles proposées par Gustave.
+
+[table]
+id = "lengths"
+title = "Règles de longueur des familles paramétriques"
+unit = "mm"
+revision = 1
+compiled = "2026-10-17"
+key = "size"
+columns = ["l"]
+notes = "Choix de génération Gustave, voir PROVENANCE.md."
+
+[[sources]]
+id = "fasten"
+title = "fasten.it, fiche « DIN EN ISO 4762 » (longueurs nominales des tableaux de masse)"
+url = "https://fasten.it/norms/norm/din_en_iso_4762"
+accessed = "2026-10-17"
+columns = ["l"]
+
+[[sources]]
+id = "americanelectrical"
+title = "American Electrical, fiche « DIN Rail Steel » (barres de 2 m)"
+url = "https://www.americanelectrical.com/Asset/DIN%20Rail%20specs.pdf"
+accessed = "2026-10-17"
+columns = ["l"]
+
+[screws]
+series = [6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 180.0, 200.0, 220.0, 240.0]
+catalogue_min_factor = 2.0
+catalogue_max_factor = 10.0
+custom_min_factor = 1.0
+custom_max_factor = 12.0
+source = ["fasten"]
+
+[rail]
+catalogue = [100.0, 250.0, 500.0, 1000.0, 2000.0]
+custom_min = 10.0
+custom_max = 2000.0
+source = ["americanelectrical"]
