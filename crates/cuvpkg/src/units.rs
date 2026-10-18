@@ -74,14 +74,14 @@ pub fn parse_quantity(input: &str) -> Result<Quantity, QuantityError> {
         return Err(err("too long"));
     }
     // Metric thread designation: M6, M2.5.
-    if let Some(rest) = s.strip_prefix('M') {
-        if rest.starts_with(|c: char| c.is_ascii_digit()) {
-            let v = parse_number(rest).ok_or_else(|| err("invalid thread designation"))?;
-            return Ok(Quantity {
-                si_value: v * 1e-3,
-                dimension: Dimension::Length,
-            });
-        }
+    if let Some(rest) = s.strip_prefix('M')
+        && rest.starts_with(|c: char| c.is_ascii_digit())
+    {
+        let v = parse_number(rest).ok_or_else(|| err("invalid thread designation"))?;
+        return Ok(Quantity {
+            si_value: v * 1e-3,
+            dimension: Dimension::Length,
+        });
     }
     let split = s
         .find(|c: char| !(c.is_ascii_digit() || matches!(c, '.' | '-' | '+' | 'e' | 'E')))

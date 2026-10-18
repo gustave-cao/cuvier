@@ -159,10 +159,10 @@ impl Check for Terminals {
                 }
                 Some(_) => {}
             }
-            if let Some(sym) = &symbol {
-                if !mentions(sym, id) {
-                    failures.push(format!("terminal `{id}` is not present in the symbol"));
-                }
+            if let Some(sym) = &symbol
+                && !mentions(sym, id)
+            {
+                failures.push(format!("terminal `{id}` is not present in the symbol"));
             }
         }
         CheckResult::from_findings(failures, warnings)

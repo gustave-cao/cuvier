@@ -158,15 +158,14 @@ impl Check for ProvenanceRules {
         if m.provenance.authors.is_empty() {
             warnings.push("no authors listed in [provenance]".to_owned());
         }
-        if let Ok(expr) = m.license_expr() {
-            if expr.requires_attribution()
-                && m.license.attribution.trim().is_empty()
-                && m.provenance.authors.is_empty()
-            {
-                warnings.push(format!(
-                    "licence `{expr}` requires attribution but none is given"
-                ));
-            }
+        if let Ok(expr) = m.license_expr()
+            && expr.requires_attribution()
+            && m.license.attribution.trim().is_empty()
+            && m.provenance.authors.is_empty()
+        {
+            warnings.push(format!(
+                "licence `{expr}` requires attribution but none is given"
+            ));
         }
         CheckResult::from_findings(failures, warnings)
     }

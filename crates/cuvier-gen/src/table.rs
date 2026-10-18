@@ -205,18 +205,18 @@ impl Table {
                     out.push(format!("row `{}`: undeclared column `{c}`", row.size));
                 }
             }
-            if let Some(first) = info.columns.first() {
-                if let Some(&v) = row.values.get(first) {
-                    if let Some((prev_size, prev)) = &previous {
-                        if v <= *prev {
-                            out.push(format!(
+            if let Some(first) = info.columns.first()
+                && let Some(&v) = row.values.get(first)
+            {
+                if let Some((prev_size, prev)) = &previous
+                    && v <= *prev
+                {
+                    out.push(format!(
                                 "sizes not strictly increasing: `{}` ({first} = {v}) after `{prev_size}` ({prev})",
                                 row.size
                             ));
-                        }
-                    }
-                    previous = Some((row.size.clone(), v));
                 }
+                previous = Some((row.size.clone(), v));
             }
         }
         out

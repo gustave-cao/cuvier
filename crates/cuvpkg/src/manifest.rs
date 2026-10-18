@@ -385,10 +385,9 @@ impl Parameter {
                 ));
             } else if let (Ok(Some(a)), Ok(Some(b))) =
                 (self.value_si(&range[0]), self.value_si(&range[1]))
+                && a >= b
             {
-                if a >= b {
-                    out.push(format!("empty range: {} ≥ {}", range[0], range[1]));
-                }
+                out.push(format!("empty range: {} ≥ {}", range[0], range[1]));
             }
         }
         out
@@ -511,10 +510,10 @@ impl Maintenance {
                 out.push("interval values must be positive".to_owned());
             }
         }
-        if let Some(p) = self.failure_probability {
-            if !(0.0..=1.0).contains(&p) {
-                out.push("failure_probability must be within [0, 1]".to_owned());
-            }
+        if let Some(p) = self.failure_probability
+            && !(0.0..=1.0).contains(&p)
+        {
+            out.push("failure_probability must be within [0, 1]".to_owned());
         }
         match self.role {
             MaintenanceRole::Consumable | MaintenanceRole::Inspection => {
@@ -743,14 +742,14 @@ impl Manifest {
                 }
             }
         }
-        if let Source::Connector(id) = &self.provenance.source {
-            if self.license.redistributable {
-                push(
-                    "license.redistributable",
-                    Severity::Error,
-                    format!("packages from connector `{id}` are never redistributable"),
-                );
-            }
+        if let Source::Connector(id) = &self.provenance.source
+            && self.license.redistributable
+        {
+            push(
+                "license.redistributable",
+                Severity::Error,
+                format!("packages from connector `{id}` are never redistributable"),
+            );
         }
         // Names and classification.
         for (lang, name) in &self.package.name {

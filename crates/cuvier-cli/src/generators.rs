@@ -197,14 +197,14 @@ pub fn run(a: GenArgs) -> Result<ExitCode> {
                 String::new()
             }
         );
-        if let (Some(dir), false) = (&a.repo, a.dry_run) {
-            if let Some(kf) = &a.key {
-                println!(
-                    "list the public key with: cuvier repo key {} {}",
-                    dir.display(),
-                    kf.with_extension("pub").display()
-                );
-            }
+        if let (Some(dir), false) = (&a.repo, a.dry_run)
+            && let Some(kf) = &a.key
+        {
+            println!(
+                "list the public key with: cuvier repo key {} {}",
+                dir.display(),
+                kf.with_extension("pub").display()
+            );
         }
     }
     Ok(if refused > 0 {
