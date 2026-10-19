@@ -6,7 +6,7 @@ Format `cuvpkg`, client multi-serveurs, pipeline QC, serveur fédéré, moissonn
 - Spécification : voir `docs/06-BIBLIOTHEQUE-COMPOSANTS.md`
 - Statut : format `cuvpkg`, pipeline QC, client de bibliothèque (`library-client`), générateurs de pièces normalisées (`cuvier-gen`) et CLI implémentés (v0.1) ;
   serveur (ADR-0006 en attente), moissonneurs et panneau UI à venir
-- Protocole : `gustave-spec/library/protocol.md` + `protocol-v0.1.openapi.yaml` (**brouillon à valider par un humain**)
+- Protocole : `gustave-spec/library/protocol.md` + `protocol-v0.1.openapi.yaml` (validé par le mainteneur le 2026-10-19)
 
 ## Contenu du workspace (v0.1)
 
