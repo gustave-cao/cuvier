@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="88" align="right" alt="Logo Cuvier">
+
 # cuvier
 
 Format `cuvpkg`, client multi-serveurs, pipeline QC, serveur fédéré, moissonneurs, connecteurs client.
