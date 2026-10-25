@@ -13,6 +13,8 @@
 //! - [`cache`]: content-addressed cache (BLAKE3, size limit with LRU eviction,
 //!   integrity check on every read);
 //! - [`trust`]: trusted keys, namespace restrictions and revocations;
+//! - [`redistribution`]: guard refusing any export of a package that may not be
+//!   redistributed (`redistributable = false`, connector provenance);
 //! - [`protocol`]: wire types of the protocol v0.1 (draft, to be validated).
 //!
 //! Package metadata and files are untrusted data: nothing in them is ever executed.
@@ -25,6 +27,7 @@ pub mod error;
 mod fsutil;
 pub mod protocol;
 pub mod proxy;
+pub mod redistribution;
 pub mod search;
 pub mod trust;
 

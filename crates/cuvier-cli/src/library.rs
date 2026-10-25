@@ -189,7 +189,9 @@ pub enum RepoCommand {
 pub fn exit_code_for(e: &anyhow::Error) -> Option<u8> {
     let le = e.downcast_ref::<library_client::Error>()?;
     match le {
-        library_client::Error::NotFound(_) | library_client::Error::NotCached(_) => Some(1),
+        library_client::Error::NotFound(_)
+        | library_client::Error::NotCached(_)
+        | library_client::Error::NotRedistributable { .. } => Some(1),
         other if other.is_refusal() => Some(1),
         _ => None,
     }
@@ -530,8 +532,7 @@ pub fn repo(cmd: RepoCommand) -> Result<ExitCode> {
             dry_run,
             json,
         } => {
-            let repo = FolderRepository::create(&dir, &name, dry_run)?;
-            let mut out = Vec::new();
+            let mut read = Vec::new();
             for p in &packages {
                 let pkg = Package::read_path(p, &Limits::default())
                     .with_context(|| format!("reading {}", p.display()))?;
@@ -541,7 +542,17 @@ pub fn repo(cmd: RepoCommand) -> Result<ExitCode> {
                         p.display()
                     );
                 }
-                let (status, summary) = repo.add_package(&pkg, dry_run)?;
+                read.push(pkg);
+            }
+            // Tous les paquets sont vérifiés avant d'écrire quoi que ce soit : un seul
+            // paquet non redistribuable refuse toute la commande (doc 06 §8).
+            library_client::redistribution::check_redistributable(
+                read.iter().map(|p| p.manifest()),
+            )?;
+            let repo = FolderRepository::create(&dir, &name, dry_run)?;
+            let mut out = Vec::new();
+            for pkg in &read {
+                let (status, summary) = repo.add_package(pkg, dry_run)?;
                 out.push((status, summary));
             }
             if json {

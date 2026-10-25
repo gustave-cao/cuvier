@@ -195,6 +195,16 @@ fn main() -> ExitCode {
         Ok(code) => code,
         Err(e) => {
             eprintln!("error: {e:#}");
+            // Code stable et paramètres (ADR-0021) pour les scripts et l'interface.
+            if let Some(le) = e.downcast_ref::<library_client::Error>()
+                && le.code() != "generic"
+            {
+                eprintln!(
+                    "code: {} {}",
+                    le.code(),
+                    serde_json::Value::Object(le.params())
+                );
+            }
             ExitCode::from(library::exit_code_for(&e).unwrap_or(2))
         }
     }

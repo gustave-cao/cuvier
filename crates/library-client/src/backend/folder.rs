@@ -265,12 +265,15 @@ impl FolderRepository {
 
     /// Publishes a package (its deterministic archive). Versions are immutable: adding a
     /// different archive for an existing `id@version` is refused. With `dry_run`, nothing
-    /// is written and the outcome that would result is returned.
+    /// is written and the outcome that would result is returned. A package that may not
+    /// be redistributed is refused ([`Error::NotRedistributable`]), dry run included.
     pub fn add_package(
         &self,
         package: &Package,
         dry_run: bool,
     ) -> Result<(AddStatus, PackageSummary)> {
+        // Publier dans un dépôt, c'est redistribuer : refusé avant toute écriture.
+        crate::redistribution::check_redistributable([package.manifest()])?;
         let archive = package.to_zip_bytes()?;
         let mut summary = PackageSummary::from_package(package, &archive)?;
         let mut info = self.info(&summary.id)?.unwrap_or_else(|| PackageInfo {

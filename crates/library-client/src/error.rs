@@ -87,6 +87,14 @@ pub enum Error {
     /// Cache inconsistency or limit.
     #[error("cache error: {0}")]
     Cache(String),
+    /// Some packages may not be redistributed (`redistributable = false` or connector
+    /// provenance): the export (repository, project pack, shared document) is refused as a
+    /// whole. Code [`crate::redistribution::NOT_REDISTRIBUTABLE`].
+    #[error("{} not redistributable: {}; remove them before exporting (download them with your own account instead)", if blocked.len() == 1 { "package is" } else { "packages are" }, blocked.iter().map(|b| format!("`{}` ({}, {})", b.package, b.source, b.license)).collect::<Vec<_>>().join(", "))]
+    NotRedistributable {
+        /// Offending packages, in input order.
+        blocked: Vec<crate::redistribution::Blocked>,
+    },
 }
 
 impl Error {
@@ -96,6 +104,29 @@ impl Error {
             path: path.into(),
             source,
         }
+    }
+
+    /// Stable code (ADR-0021): `library.not_redistributable` for
+    /// [`Error::NotRedistributable`], `generic` otherwise (no decision on those).
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::NotRedistributable { .. } => crate::redistribution::NOT_REDISTRIBUTABLE,
+            _ => "generic",
+        }
+    }
+
+    /// Named parameters of the code (ADR-0021), sorted: for
+    /// [`Error::NotRedistributable`], `packages` and `sources` (same order).
+    pub fn params(&self) -> serde_json::Map<String, serde_json::Value> {
+        let mut p = serde_json::Map::new();
+        if let Self::NotRedistributable { blocked } = self {
+            let list = |f: fn(&crate::redistribution::Blocked) -> &str| {
+                serde_json::Value::from(blocked.iter().map(|b| f(b).to_owned()).collect::<Vec<_>>())
+            };
+            p.insert("packages".into(), list(|b| &b.package));
+            p.insert("sources".into(), list(|b| &b.source));
+        }
+        p
     }
 
     /// Whether this error means "the content was refused for security reasons" (bad hash,

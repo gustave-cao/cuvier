@@ -198,3 +198,59 @@ fn all_servers_down_is_exit_1() {
     assert_eq!(code(&o), 1, "{o:?}");
     assert!(String::from_utf8_lossy(&o.stderr).contains("gone"));
 }
+
+/// Doc 06 §8 (revue doc 19, lot G) : `repo add` refuse toute la commande dès qu'un paquet
+/// n'est pas redistribuable (code `library.not_redistributable`, paquets et provenance) ;
+/// rien n'est écrit. Sans lui, la commande passe.
+#[test]
+fn repo_add_refuses_non_redistributable_packages() {
+    let env = Env::new();
+    let make = |name: &str| {
+        let dir = env.path(name);
+        env.ok(&[
+            "init",
+            &dir,
+            "--kind",
+            "part",
+            "--id",
+            &format!("local/cli/{name}"),
+            "--name-fr",
+            name,
+            "--name-en",
+            name,
+        ]);
+        std::fs::write(Path::new(&dir).join("geometry/model.step"), STEP).expect("step");
+        dir
+    };
+    let ok = make("ok");
+    env.ok(&["hash", &ok]);
+    let vendor = make("vendor");
+    let manifest = Path::new(&vendor).join("cuvpkg.toml");
+    let text = std::fs::read_to_string(&manifest)
+        .expect("manifest")
+        .replace("source = \"contributed\"", "source = \"connector:vendor\"")
+        .replace("redistributable = true", "redistributable = false");
+    std::fs::write(&manifest, text).expect("write");
+    env.ok(&["hash", &vendor]);
+
+    let repo = env.path("repo");
+    for dry in [true, false] {
+        let mut args = vec!["repo", "add", &repo, &ok, &vendor];
+        if dry {
+            args.push("--dry-run");
+        }
+        let o = env.run(&args);
+        assert_eq!(code(&o), 1, "{o:?}");
+        let err = String::from_utf8_lossy(&o.stderr);
+        assert!(err.contains("code: library.not_redistributable"), "{err}");
+        assert!(err.contains("local/cli/vendor@"), "{err}");
+        assert!(err.contains("connector:vendor"), "{err}");
+        assert!(
+            !err.contains("local/cli/ok@"),
+            "only the offending package: {err}"
+        );
+        assert!(!Path::new(&repo).exists(), "nothing written");
+    }
+    let out = env.ok(&["repo", "add", &repo, &ok]);
+    assert!(out.contains("published: local/cli/ok@"), "{out}");
+}

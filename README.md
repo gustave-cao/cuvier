@@ -135,5 +135,6 @@ Fichiers requis par type : `part`/`assembly` → `geometry/model.step` ; `electr
   prévu pour un seul processus à la fois (pas de verrou) ; les filtres paramétriques
   (`param[d]=M6`) sont transmis aux serveurs HTTP mais ignorés par le dossier statique et
   le cache ; pas de reprise de téléchargement interrompu ; pas d'épinglage de composants
-  ni de « pack projet » ; dédoublonnage par `id@version` (pas encore par hash géométrique
+  ni de « pack projet » (le garde-fou `redistribution::check_redistributable`, qui refuse tout
+  paquet `redistributable = false`, est prêt et déjà appliqué par `repo add`) ; dédoublonnage par `id@version` (pas encore par hash géométrique
   ni référence fabricant) ; la liste de clés d'un serveur n'est pas signée.
