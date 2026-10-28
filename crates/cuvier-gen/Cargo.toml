@@ -8,15 +8,22 @@ license.workspace = true
 repository.workspace = true
 authors.workspace = true
 
+[features]
+default = ["package"]
+# Paquets `.cuvpkg` (STEP, dessins, manifeste) : `generate`. Sans elle, il reste les tables
+# et la géométrie des familles (`Family::build`), ce qu'utilise Poncelet pour insérer la
+# visserie dans un assemblage (lot L2, ADR-0033) sans dépendre du format de paquet.
+package = ["dep:cuvpkg", "dep:kernel-step", "dep:semver"]
+
 [dependencies]
-cuvpkg = { workspace = true }
+cuvpkg = { workspace = true, optional = true }
 kernel-api = { workspace = true }
 kernel-mesh = { workspace = true }
-kernel-step = { workspace = true }
+kernel-step = { workspace = true, optional = true }
 serde = { workspace = true }
 toml = { workspace = true }
 thiserror = { workspace = true }
-semver = { workspace = true }
+semver = { workspace = true, optional = true }
 
 [dev-dependencies]
 cuvier-qc = { workspace = true }

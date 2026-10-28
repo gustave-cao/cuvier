@@ -36,11 +36,16 @@ pub mod png;
 pub mod svg;
 pub mod table;
 
+#[cfg(feature = "package")]
 use std::collections::BTreeMap;
 
+#[cfg(feature = "package")]
 use cuvpkg::license::Redistribution;
+#[cfg(feature = "package")]
 use cuvpkg::manifest::{ParamType, ParamValue, Parameter, Source};
+#[cfg(feature = "package")]
 use cuvpkg::{Kind, Manifest, Package, PackageId};
+#[cfg(feature = "package")]
 use kernel_step::{BrepKind, ExportOptions, ExportSolid, ExportStats, Schema, write_step};
 
 pub use families::{Expected, Family, FamilyId, LengthKind, Part, Request};
@@ -85,9 +90,11 @@ pub enum GenError {
     #[error("kernel: {0}")]
     Kernel(#[from] kernel_api::KernelError),
     /// STEP export error.
+    #[cfg(feature = "package")]
     #[error("STEP export: {0}")]
     Step(#[from] kernel_step::StepError),
     /// Package error.
+    #[cfg(feature = "package")]
     #[error("package: {0}")]
     Package(#[from] cuvpkg::Error),
 }
@@ -127,6 +134,7 @@ impl Default for GenOptions {
 }
 
 /// A generated package.
+#[cfg(feature = "package")]
 #[derive(Debug, Clone)]
 pub struct Generated {
     /// The package (manifest with `[files]` hashes, unsigned).
@@ -137,6 +145,7 @@ pub struct Generated {
     pub step: ExportStats,
 }
 
+#[cfg(feature = "package")]
 impl Generated {
     /// Conventional archive file name (`iso4762-m6x20.cuvpkg`).
     pub fn file_name(&self) -> String {
@@ -150,6 +159,7 @@ impl Generated {
 }
 
 /// Generates the package of one request.
+#[cfg(feature = "package")]
 pub fn generate(
     family: &Family,
     request: &Request,
@@ -280,6 +290,7 @@ pub fn generate(
 }
 
 /// `family/generator.toml`: generator, version, table, request, values and sources.
+#[cfg(feature = "package")]
 fn generator_record(family: &Family, part: &Part, opts: &GenOptions) -> Result<String, GenError> {
     use toml::Value;
     let info = &family.table().table;
