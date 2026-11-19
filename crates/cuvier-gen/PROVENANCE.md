@@ -21,7 +21,8 @@
 - Toute modification d'une valeur incrémente `revision` dans la table **et** la version du
   crate (la version des paquets en dérive ; les versions publiées sont immuables).
 
-Date de consultation de toutes les sources : 2026-10-17.
+Date de consultation des sources des tables : 2026-10-17. Sources de la vérification IA
+sourcée : 2026-11-18 (section dédiée en fin de document).
 
 ## Tables
 
@@ -68,8 +69,9 @@ Colonnes : `d`, `pitch`, `s` (surplat nominal), `m` (hauteur max).
 
 **Écarts signalés** : fasten.it (présentée comme édition 04-2013) donne `m` max = 5 pour
 M6 et 19 pour M24 ; torqbolt et Engineers Edge donnent 5,2 et 21,5. Valeurs retenues :
-**5,2 et 21,5** (deux sources concordantes). À trancher par une revue humaine sur la norme
-en vigueur.
+**5,2 et 21,5** (deux sources concordantes). **Tranché le 2026-11-18** (vérification IA
+sourcée, voir plus bas) : 5,2 et 21,5 sont les `m` max d'ISO 4032:2012 et :2023 ; 5 et 19
+sont les valeurs de l'ancienne DIN 934.
 
 ### `data/iso7089.toml` — rondelle plate, style ISO 7089
 
@@ -128,11 +130,44 @@ de fabricant).
 - Rail : barre de 2 m (American Electrical) ; coupes proposées 100, 250, 500, 1000,
   2000 mm ; longueur libre 10–2000 mm.
 
+## Vérification IA sourcée du 2026-11-18
+
+Vérification ligne à ligne **pré-remplie par une IA** (Claude) à partir de sources web
+citées : ce n'est **pas** la relecture humaine attendue. `ai_assisted` reste `true`, aucune
+valeur ni `revision` ne change. Résultat : **toutes les lignes des tables 4.2 à 4.5 de la
+fiche (ISO 4762, ISO 4017 / ISO 4032, ISO 7089, série 60) sont conformes** ; les trois
+points ouverts sont tranchés en faveur du code.
+
+| Point | Résultat | Sources (consultées le 2026-11-18) |
+|---|---|---|
+| Écrou ISO 4032, `m` de M6 et M24 | Le code a raison : `m` max 5,20 (M6) et 21,50 (M24). Les 5 et 19 de fasten.it sont les valeurs DIN 934. | ISO 4032:2012, extrait public <https://cdn.standards.iteh.ai/samples/61668/93b89b8502a943499386155c44018aaa/ISO-4032-2012.pdf> ; ISO 4032:2023, extrait public <https://cdn.standards.iteh.ai/samples/75016/5b1f83bd2dc44fc199973e9957a75086/ISO-4032-2023.pdf> ; Westfield Fasteners, DIN 934 <https://westfieldfasteners.co.uk/Standards/Nut-Hex-M.html> |
+| Rail TH35-7,5, épaisseur `t` | 1,0 mm confirmé (« material thickness 1 mm » ; bord d'aile 1 ±0,04). | Misumi / Weidmüller TS35×7,5 <https://uk.misumi-ec.com/pdf/ds/WML1/8410510000_TS35X7_5_ST_STB_1_eng.pdf> ; IEC 60715:2017, extrait public <https://cdn.standards.iteh.ai/samples/23197/de6fcc085faa4dc1a9af3ef4265d161d/IEC-60715-2017.pdf> |
+| Rail, cote 27 | 27 = largeur **extérieure** du chapeau (faces extérieures des deux âmes) ; intérieure ≈ 25 par déduction : conforme. Le « 25 » du dessin Phoenix est le pas des perforations. Tolérance du 27 non trouvée. | Dessin coté <https://static.chipdip.ru/lib/129/DOC036129740.pdf> |
+| Vis CHC ISO 4762 (M3 à M24) | Conformes (`dk` max tête lisse, `k` max = `d`, `s`, `t` min). | ISO 4762:2004, extrait public <https://cdn.standards.iteh.ai/samples/34460/06335046afaf46fb8e84d91a3eda001d/ISO-4762-2004.pdf> ; ISO 4762:1997, extrait public <https://cdn.standards.iteh.ai/samples/24643/ff479778e7af4f3eb742ad5ca38881f2/ISO-4762-1997.pdf> ; fasten.it (M16 à M24) |
+| Vis H ISO 4017, écrou ISO 4032 | Conformes (`s`, `k` nominal, `m` max). | ISO 4017:2022, extrait public <https://cdn.standards.iteh.ai/samples/72585/1179998ddd594550a909d6e13c416f3e/ISO-4017-2022.pdf> ; ISO 4032:2012 (ci-dessus) |
+| Rondelle ISO 7089 | Conformes (`d1` min, `d2` max, `h`). | ISO 7089:2000, extrait public <https://cdn.standards.iteh.ai/samples/13666/bd926567c06846afbe5fef5c514ba406/ISO-7089-2000.pdf> |
+| Roulements 6000 à 6010 | Conformes (`d`, `D`, `B`). | Miki Pulley <https://www.mikipulley.co.jp/en/resources/standards-bearing-mounting-dimensions> ; NSK 6009 <https://www.nsk.com/engineering/6009-dgbb-sr.html> |
+
+**Remarque d'édition** : selon la fiche de vérification, dans l'édition 2023 d'ISO 4032 /
+ISO 4017, les tailles **M3 et M4 sont passées en annexe informative**. Les valeurs retenues
+pour M3 et M4 (ISO 4017:2022, ISO 4032:2012) restent celles de la fiche ; une revue
+humaine décidera si ces tailles doivent être signalées comme hors du corps normatif.
+
+Les longueurs de vis proposées (2·d à 10·d) sont un choix Gustave, pas une plage
+normalisée : rien à vérifier.
+
 ## Points à faire valider par un humain (doc 09 §6)
 
-- [ ] Relecture des tables (et passage de `ai_assisted` à `false` après revue).
-- [ ] Écart `m` M6 / M24 de l'écrou ISO 4032 (édition de la norme).
-- [ ] Épaisseur de rail retenue (1,0 mm) et interprétation de la cote 27.
+- [ ] Relecture des tables (et passage de `ai_assisted` à `false` après revue). La
+      vérification IA sourcée du 2026-11-18 ne compte pas comme relecture.
+- [x] Écart `m` M6 / M24 de l'écrou ISO 4032 (édition de la norme) : tranché le
+      2026-11-18 par la vérification IA sourcée (5,2 et 21,5, ISO 4032:2012 et :2023) ; à
+      confirmer lors de la relecture humaine.
+- [x] Épaisseur de rail retenue (1,0 mm) et interprétation de la cote 27 : tranché le
+      2026-11-18 (1,0 mm ; 27 = largeur extérieure du chapeau) ; à confirmer lors de la
+      relecture humaine.
+- [ ] Statut de M3 et M4 en ISO 4017 / ISO 4032 (annexe informative depuis l'édition
+      2023).
 - [ ] Acceptabilité juridique des sources « sites de fournisseurs » (fasten.it, torqbolt,
       Engineers Edge, MRO Supply, Partmatch, VIOX, American Electrical) : consultation
       ponctuelle de quelques valeurs factuelles, recoupées, sans reprise de mise en page ;
