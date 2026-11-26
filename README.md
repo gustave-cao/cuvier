@@ -4,7 +4,9 @@
 
 Format `cuvpkg`, client multi-serveurs, pipeline QC, serveur fédéré, moissonneurs, connecteurs client.
 
-- Licence prévue : Apache-2.0 (client, cuvpkg, qc) / AGPL-3.0 envisagé (serveur)
+- Licence : Apache-2.0 (`LICENSE`), pour toutes les crates de ce dépôt ; le serveur
+  fédéré, pas encore écrit et absent de ce dépôt, pourrait être sous AGPL-3.0 (ADR-0006)
+- Contribuer : `CONTRIBUTING.md` (DCO, salle blanche, provenance des tables)
 - Spécification : voir `docs/06-BIBLIOTHEQUE-COMPOSANTS.md`
 - Statut : format `cuvpkg`, pipeline QC, client de bibliothèque (`library-client`), générateurs de pièces normalisées (`cuvier-gen`) et CLI implémentés (v0.1) ;
   serveur (ADR-0006 en attente), moissonneurs et panneau UI à venir
