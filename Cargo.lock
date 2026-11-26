@@ -516,6 +516,7 @@ dependencies = [
 [[package]]
 name = "gustave-geom"
 version = "0.1.0"
+source = "git+https://github.com/gustave-cao/gustave-core?tag=v0.1.0-alpha.1#f9732e884f198da37b93f12254511d7d65b94561"
 dependencies = [
  "gustave-math",
  "serde",
@@ -525,6 +526,7 @@ dependencies = [
 [[package]]
 name = "gustave-math"
 version = "0.1.0"
+source = "git+https://github.com/gustave-cao/gustave-core?tag=v0.1.0-alpha.1#f9732e884f198da37b93f12254511d7d65b94561"
 dependencies = [
  "serde",
 ]
@@ -532,6 +534,7 @@ dependencies = [
 [[package]]
 name = "gustave-topo-naming"
 version = "0.1.0"
+source = "git+https://github.com/gustave-cao/gustave-kernel?tag=v0.1.0-alpha.1#fba2b4d701efd520ebbaaeee131423167321f1ae"
 dependencies = [
  "gustave-math",
  "serde",
@@ -597,6 +600,7 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 [[package]]
 name = "kernel-api"
 version = "0.1.0"
+source = "git+https://github.com/gustave-cao/gustave-kernel?tag=v0.1.0-alpha.1#fba2b4d701efd520ebbaaeee131423167321f1ae"
 dependencies = [
  "gustave-geom",
  "gustave-math",
@@ -610,6 +614,7 @@ dependencies = [
 [[package]]
 name = "kernel-mesh"
 version = "0.1.0"
+source = "git+https://github.com/gustave-cao/gustave-kernel?tag=v0.1.0-alpha.1#fba2b4d701efd520ebbaaeee131423167321f1ae"
 dependencies = [
  "gustave-geom",
  "gustave-math",
@@ -619,6 +624,7 @@ dependencies = [
 [[package]]
 name = "kernel-step"
 version = "0.1.0"
+source = "git+https://github.com/gustave-cao/gustave-kernel?tag=v0.1.0-alpha.1#fba2b4d701efd520ebbaaeee131423167321f1ae"
 dependencies = [
  "gustave-math",
  "kernel-api",
