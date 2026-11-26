@@ -7,7 +7,7 @@
 id = "en60715"
 title = "Rail profilé chapeau 35 × 7,5, style EN 60715 (TH35-7.5), non perforé"
 unit = "mm"
-revision = 1
+revision = 2
 compiled = "2026-10-17"
 key = "size"
 columns = ["w", "wh", "h", "t"]

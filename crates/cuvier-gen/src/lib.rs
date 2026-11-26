@@ -117,7 +117,8 @@ pub struct GenOptions {
     pub chordal_tolerance: f64,
     /// `provenance.ai_assisted`: the tables were compiled with AI assistance and have not
     /// yet been reviewed by a human (see `PROVENANCE.md`); forces a human review before
-    /// publication on servers.
+    /// publication on servers. `false` by default since the human review of the tables
+    /// (2026-11-26, tables in revision 2).
     pub ai_assisted: bool,
 }
 
@@ -128,7 +129,8 @@ impl Default for GenOptions {
             license: DEFAULT_LICENSE.into(),
             authors: vec!["Gustave contributors".into()],
             chordal_tolerance: geometry::DEFAULT_CHORDAL_TOLERANCE,
-            ai_assisted: true,
+            // Tables relues par un humain le 2026-11-26 (PROVENANCE.md).
+            ai_assisted: false,
         }
     }
 }

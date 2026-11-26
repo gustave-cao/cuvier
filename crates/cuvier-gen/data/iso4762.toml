@@ -7,7 +7,7 @@
 id = "iso4762"
 title = "Vis à tête cylindrique à six pans creux, style ISO 4762 / DIN 912"
 unit = "mm"
-revision = 1
+revision = 2
 compiled = "2026-10-17"
 key = "size"
 columns = ["d", "pitch", "dk", "k", "s", "t"]

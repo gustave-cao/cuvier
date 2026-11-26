@@ -87,7 +87,7 @@ cuvier repo key ./ma-biblio moi.pub
   (générateur, version, révision de la table, valeurs utilisées, sources avec URL). Le
   manifeste porte `[parameters]` (taille, longueur, cotes principales),
   `provenance.source = "generated"`, `upstream_url` (première source) et
-  `ai_assisted = true` tant que les tables n'ont pas été relues par un humain.
+  `ai_assisted = false` depuis la relecture humaine des tables (2026-11-26, révision 2).
 - Licence : `CC0-1.0` par défaut (ADR-0004, données de pièces générées) ; la licence du
   dépôt `cuvier-content` reste **à décider** (CC0-1.0 ou CC-BY-4.0) ; `--license` permet de
   changer.
@@ -118,9 +118,9 @@ Fichiers requis par type : `part`/`assembly` → `geometry/model.step` ; `electr
 
 ### Limites connues
 
-- Générateurs : tables compilées avec l'aide d'un agent IA, **revue humaine à faire**
-  (points listés dans `crates/cuvier-gen/PROVENANCE.md`, dont un écart entre sources sur la
-  hauteur des écrous M6/M24 et l'épaisseur du rail) ; les plages de longueur ne sont pas
+- Générateurs : tables compilées avec l'aide d'un agent IA et relues par un humain le
+  2026-11-26 (`crates/cuvier-gen/PROVENANCE.md` ; restent ouverts le statut de M3/M4 en
+  ISO 4017 / ISO 4032 et la tolérance de la cote 27 du rail) ; les plages de longueur ne sont pas
   celles des normes (choix Gustave documenté) ; pas de goupilles, profilés ni autres
   séries de roulements ; les générateurs sont du code Rust compilé (pas encore le bac à
   sable WASM prévu au doc 06 §3) ; un changement de version du noyau change l'en-tête STEP

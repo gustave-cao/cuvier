@@ -7,7 +7,7 @@
 id = "iso4032"
 title = "Écrou hexagonal, style ISO 4032 (style 1)"
 unit = "mm"
-revision = 1
+revision = 2
 compiled = "2026-10-17"
 key = "size"
 columns = ["d", "pitch", "s", "m"]

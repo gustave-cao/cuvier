@@ -7,7 +7,7 @@
 id = "iso4017"
 title = "Vis à tête hexagonale entièrement filetée, style ISO 4017"
 unit = "mm"
-revision = 1
+revision = 2
 compiled = "2026-10-17"
 key = "size"
 columns = ["d", "pitch", "s", "k"]

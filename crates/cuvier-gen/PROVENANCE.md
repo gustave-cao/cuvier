@@ -1,7 +1,9 @@
 # Provenance des tables de dimensions de `cuvier-gen`
 
-> Licence de ce document : CC-BY-4.0. Statut : **tables compilées avec l'aide d'un agent IA,
-> revue humaine à faire** (d'où `provenance.ai_assisted = true` dans les paquets générés).
+> Licence de ce document : CC-BY-4.0. Statut : tables compilées avec l'aide d'un agent IA,
+> **relues par un humain le 2026-11-26** (révision 2 des six tables de dimensions ;
+> `provenance.ai_assisted = false` dans les paquets générés depuis). Voir « Relecture
+> humaine du 2026-11-26 » en fin de document.
 
 ## Règles suivies (doc 05 §3, doc 06 §7)
 
@@ -133,8 +135,8 @@ de fabricant).
 ## Vérification IA sourcée du 2026-11-18
 
 Vérification ligne à ligne **pré-remplie par une IA** (Claude) à partir de sources web
-citées : ce n'est **pas** la relecture humaine attendue. `ai_assisted` reste `true`, aucune
-valeur ni `revision` ne change. Résultat : **toutes les lignes des tables 4.2 à 4.5 de la
+citées : ce n'est **pas** la relecture humaine attendue. `ai_assisted` restait `true`, aucune
+valeur ni `revision` ne changeait (la relecture humaine est venue ensuite, voir plus bas). Résultat : **toutes les lignes des tables 4.2 à 4.5 de la
 fiche (ISO 4762, ISO 4017 / ISO 4032, ISO 7089, série 60) sont conformes** ; les trois
 points ouverts sont tranchés en faveur du code.
 
@@ -158,14 +160,14 @@ normalisée : rien à vérifier.
 
 ## Points à faire valider par un humain (doc 09 §6)
 
-- [ ] Relecture des tables (et passage de `ai_assisted` à `false` après revue). La
-      vérification IA sourcée du 2026-11-18 ne compte pas comme relecture.
+- [x] Relecture des tables et passage de `ai_assisted` à `false` : fait le 2026-11-26
+      (section suivante).
 - [x] Écart `m` M6 / M24 de l'écrou ISO 4032 (édition de la norme) : tranché le
-      2026-11-18 par la vérification IA sourcée (5,2 et 21,5, ISO 4032:2012 et :2023) ; à
-      confirmer lors de la relecture humaine.
+      2026-11-18 par la vérification IA sourcée (5,2 et 21,5, ISO 4032:2012 et :2023),
+      confirmé par la relecture humaine du 2026-11-26.
 - [x] Épaisseur de rail retenue (1,0 mm) et interprétation de la cote 27 : tranché le
-      2026-11-18 (1,0 mm ; 27 = largeur extérieure du chapeau) ; à confirmer lors de la
-      relecture humaine.
+      2026-11-18 (1,0 mm ; 27 = largeur extérieure du chapeau), confirmé par la relecture
+      humaine du 2026-11-26.
 - [ ] Statut de M3 et M4 en ISO 4017 / ISO 4032 (annexe informative depuis l'édition
       2023).
 - [ ] Acceptabilité juridique des sources « sites de fournisseurs » (fasten.it, torqbolt,
@@ -174,3 +176,16 @@ normalisée : rien à vérifier.
       aucune de ces pages n'affiche de licence ouverte.
 - [ ] Licence du dépôt `cuvier-content` (CC0-1.0 ou CC-BY-4.0) ; les paquets sont
       marqués CC0-1.0 selon ADR-0004 en attendant (`--license` pour changer).
+
+## Relecture humaine du 2026-11-26
+
+Le mainteneur a validé les résultats de la fiche de vérification du 2026-11-18 : les trois
+points ouverts (section 4.1) et toutes les lignes des tables 4.2 à 4.5. Les six tables de
+dimensions (`iso4762`, `iso4017`, `iso4032`, `iso7089`, `en60715`, `bearing6000`) passent
+en **révision 2**, sans changement de valeur. `GenOptions::default().ai_assisted` vaut
+désormais `false` : les paquets générés ne portent plus `provenance.ai_assisted = true` et
+le contrôle qualité n'impose plus de revue pour cette raison.
+
+Non couvert par la relecture : `data/lengths.toml` (choix Gustave, pas des valeurs de norme,
+révision 1 inchangée) ; la tolérance de la cote 27 du rail (non trouvée) ; le statut de M3
+et M4 en ISO 4017 / ISO 4032 (point ci-dessus, encore ouvert).

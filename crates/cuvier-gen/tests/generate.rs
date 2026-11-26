@@ -162,8 +162,17 @@ fn packages_validate_and_pass_qc() {
         let report = pipeline.run(&QcInput::from_package(back).with_trust(trust.clone()));
         assert!(!report.blocked, "{id}: {}", report.to_text());
         assert!(report.tier >= Tier::Bronze);
-        // AI-assisted tables: a human review is required before publication.
-        assert!(!report.review_reasons.is_empty());
+        // Tables relues par un humain (2026-11-26) : `ai_assisted = false`, plus de revue
+        // imposée pour cette raison.
+        assert!(!m.provenance.ai_assisted, "{id}");
+        assert!(
+            report
+                .review_reasons
+                .iter()
+                .all(|r| !r.contains("ai_assisted")),
+            "{id}: {:?}",
+            report.review_reasons
+        );
     }
 }
 
